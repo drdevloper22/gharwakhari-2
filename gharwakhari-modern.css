@@ -24,10 +24,13 @@
   --footer-bg: #081530;
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+  -webkit-tap-highlight-color: transparent;
 }
 
 html {
@@ -2241,4 +2244,247 @@ input:focus-visible {
   .ig-grid { grid-template-columns: 1fr; }
   .ig-tile { height: 115px; }
   .map-canvas iframe { height: 230px; }
+}
+
+/* =========================================================
+   ANDROID & iOS UNIVERSAL MOBILE COMPATIBILITY FIXES
+   ========================================================= */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+body {
+  overflow-x: hidden;
+  overflow-x: clip;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+a, button, input, .filter-tab {
+  touch-action: manipulation;
+}
+
+.top-bar-group {
+  min-width: 100%;
+}
+
+#preloader {
+  height: 100vh;
+  height: 100dvh;
+}
+
+/* =========================================================
+   RESPONSIVE — TABLETS & ALL ANDROID / iOS MOBILES
+   ========================================================= */
+
+/* Tablets & Small Laptops */
+@media (max-width: 1024px) {
+  .navbar-inner { gap: 12px; }
+  .nav-links { gap: 14px; font-size: 11.5px; }
+  .hero { padding: 44px 0 52px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 30px; }
+  .store-card { width: 100%; max-width: 540px; margin: 0 auto; }
+  .ig-banner, .about-grid, .visit-grid { grid-template-columns: 1fr; }
+  .dept-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: repeat(2, 1fr); gap: 28px 24px; }
+  .section-white, .section-tint { padding: 56px 0; }
+}
+
+/* Large Mobiles & Tablets (Portrait) */
+@media (max-width: 768px) {
+  .container {
+    padding-left: max(18px, env(safe-area-inset-left));
+    padding-right: max(18px, env(safe-area-inset-right));
+  }
+
+  .navbar { padding: 10px 0; }
+  .navbar-inner { min-height: auto; row-gap: 10px; }
+  .brand { flex: 1 1 auto; min-width: 0; gap: 10px; }
+  .brand-logo-img { width: 42px; height: 42px; }
+  .brand-name { font-size: 18px; }
+  .brand-pill { font-size: 10px; padding: 2px 7px; }
+  .nav-actions { order: 2; gap: 8px; }
+  .btn-call-outline, .btn-wa-sm { padding: 9px 12px; font-size: 12px; min-height: 40px; }
+
+  /* Swipeable mobile nav bar */
+  .nav-links {
+    display: flex;
+    order: 3;
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 16px;
+    padding: 8px 0 4px;
+    border-top: 1px solid var(--border);
+  }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-links a { flex: 0 0 auto; white-space: nowrap; padding: 6px 2px; }
+
+  /* iOS Safari auto-zoom rokva mate input font 16px */
+  .search-input {
+    font-size: 16px;
+    padding: 12px 14px 12px 38px;
+  }
+
+  .catalog-top { flex-direction: column; align-items: stretch; gap: 16px; }
+  .search-wrap { min-width: 0; width: 100%; max-width: 100%; }
+  .about-visual { height: 340px; }
+}
+
+/* Standard Android & iOS Mobiles (iPhone 12/13/14/15/16, Samsung, Redmi, etc.) */
+@media (max-width: 640px) {
+  .container {
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
+  }
+
+  .top-bar { font-size: 11px; padding: 7px 0; }
+  .top-bar-group { gap: 18px; padding-right: 18px; }
+  .nav-links { display: flex; }
+
+  .hero { padding: 26px 0 36px; }
+  .loc-pill { font-size: 10px; padding: 5px 11px; margin-bottom: 12px; max-width: 100%; }
+  .hero-title { font-size: clamp(26px, 7.4vw, 36px); line-height: 1.18; margin-bottom: 12px; }
+  .hero-title br { display: none; }
+  .hero-copy { font-size: 14px; line-height: 1.72; margin-bottom: 18px; }
+
+  .hero-mini-cards { grid-template-columns: 1fr; gap: 10px; margin-bottom: 20px; }
+  .mini-card { padding: 12px; align-items: center; }
+
+  .hero-cta-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
+  .hero-cta-row .btn-primary { grid-column: 1 / -1; width: 100%; }
+  .hero-cta-row .btn-wa,
+  .hero-cta-row .btn-ghost { width: 100%; padding: 11px 12px; font-size: 13px; }
+  .trust-row { gap: 8px 14px; font-size: 12px; }
+
+  /* Responsive video/media container height */
+  .store-card-top { height: clamp(260px, 68vw, 380px); }
+  .store-card-body { padding: 18px 16px; }
+  .store-card-head { flex-wrap: wrap; gap: 8px; }
+  .store-card-head h2 { font-size: clamp(17px, 5vw, 20px); overflow-wrap: anywhere; }
+  .store-loc-box { flex-wrap: wrap; gap: 8px; font-size: 12px; }
+
+  /* Minimum 44px touch target for Android & iOS */
+  .btn-primary,
+  .btn-wa,
+  .btn-ghost,
+  .btn-dark,
+  .btn-soft-orange,
+  .btn-outline-full,
+  .btn-wa-full,
+  .btn-ig-grad,
+  .btn-ig-glass {
+    max-width: 100%;
+    min-height: 44px;
+    text-align: center;
+  }
+
+  .section-white, .section-tint { padding: 42px 0; }
+  .section-header.center { margin-bottom: 26px; }
+  .section-title { font-size: clamp(23px, 6.5vw, 30px); line-height: 1.22; }
+  .section-sub { font-size: 13.5px; line-height: 1.65; }
+
+  .dept-grid { grid-template-columns: 1fr; gap: 12px; }
+  .dept-card { min-height: auto; padding: 18px 16px; gap: 8px; }
+  .dept-card h3 { font-size: 17px; }
+
+  .filter-tabs { gap: 8px; margin-bottom: 20px; }
+  .filter-tab {
+    padding: 9px 12px;
+    min-height: 40px;
+    font-size: 11px;
+    white-space: normal;
+    text-align: center;
+    flex: 1 1 auto;
+  }
+
+  .stock-card { padding: 26px 16px; margin-bottom: 18px; }
+  .stock-banner-note { border-radius: 6px; padding: 7px 12px; font-size: 12px; max-width: 100%; }
+  .stock-heading { font-size: clamp(22px, 6.2vw, 28px); line-height: 1.22; }
+  .stock-desc { font-size: 13px; margin-bottom: 20px; }
+  .stock-actions { flex-direction: column; align-items: stretch; gap: 10px; margin-bottom: 18px; }
+  .stock-actions a { width: 100%; text-align: center; padding: 12px 14px; font-size: 13px; }
+  .stock-meta { flex-direction: column; gap: 6px; padding-top: 14px; font-size: 12px; }
+
+  .photo-callout { flex-direction: column; align-items: stretch; padding: 16px; gap: 14px; }
+  .photo-callout-left { align-items: flex-start; gap: 12px; }
+  .photo-callout .btn-dark { width: 100%; }
+
+  .ig-banner { padding: 24px 16px; gap: 22px; }
+  .ig-title { font-size: clamp(21px, 5.8vw, 28px); line-height: 1.25; overflow-wrap: anywhere; }
+  .ig-handle { display: inline-block; max-width: 100%; font-size: clamp(16px, 4.7vw, 24px); overflow-wrap: anywhere; word-break: break-word; }
+  .ig-copy { font-size: 13px; margin-bottom: 18px; }
+  .ig-btns { flex-direction: column; gap: 10px; }
+  .ig-btns a { width: 100%; font-size: 13px; }
+  .ig-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .ig-tile { height: 125px; padding: 10px; }
+
+  .about-grid { gap: 24px; }
+  .feature-matrix { grid-template-columns: 1fr; gap: 10px; }
+  .feature-box { padding: 13px; }
+  .inline-arrow-link { width: 100%; justify-content: center; text-align: center; font-size: 12.5px; padding: 11px 12px; }
+  .about-visual-wrap { padding-bottom: 22px; }
+  .about-visual { height: 280px; padding: 20px 18px 54px; }
+  .about-visual h3 { font-size: 20px; }
+  .rating-badge { right: 12px; left: 12px; padding: 10px 12px; }
+
+  .visit-grid { gap: 18px; }
+  .info-card { padding: 15px; gap: 12px; }
+  .helpline-card { padding: 16px; }
+  .helpline-btns { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .map-card-header { padding: 12px 14px; flex-wrap: wrap; gap: 8px; }
+  .map-canvas iframe { height: 260px; }
+
+  /* Safe-area spacing for iPhone bottom home bar & Android gesture bar */
+  .footer {
+    padding: 40px 0 calc(84px + env(safe-area-inset-bottom));
+  }
+  .footer-grid { grid-template-columns: 1fr; gap: 24px; padding-bottom: 26px; }
+  .footer-bottom { flex-direction: column; justify-content: center; text-align: center; gap: 6px; padding-top: 16px; }
+
+  .floating-wa {
+    right: max(14px, env(safe-area-inset-right));
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    width: 50px;
+    height: 50px;
+    font-size: 21px;
+  }
+  #preloader img { width: 92px; height: 92px; }
+}
+
+/* Medium-Small Phones */
+@media (max-width: 520px) {
+  .brand { width: 100%; }
+  .nav-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .nav-actions a { width: 100%; }
+}
+
+/* Compact Phones (iPhone SE, Mini, 360px Android) */
+@media (max-width: 390px) {
+  .container {
+    padding-left: max(12px, env(safe-area-inset-left));
+    padding-right: max(12px, env(safe-area-inset-right));
+  }
+  .brand-logo-img { width: 38px; height: 38px; }
+  .brand-name { font-size: 16px; }
+  .brand-sub { font-size: 11px; }
+  .btn-call-outline, .btn-wa-sm { padding: 8px; font-size: 11.5px; }
+  .hero-cta-row { grid-template-columns: 1fr; }
+  .store-card-top { height: 250px; }
+  .store-card-btns { grid-template-columns: 1fr; }
+  .helpline-btns { grid-template-columns: 1fr; }
+  .ig-grid { grid-template-columns: 1fr; }
+  .ig-tile { height: 115px; }
+  .map-canvas iframe { height: 220px; }
 }
